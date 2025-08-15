@@ -1,0 +1,238 @@
+/* Core styles */
+body { 
+  margin: 0; 
+  font-family: "Inter", sans-serif; 
+  background: #f7f9fb; 
+  overflow-x: hidden; 
+}
+
+.sidebar { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 220px; 
+  height: 100vh; 
+  background: linear-gradient(180deg, #4f46e5, #6366f1); 
+  color: #fff; 
+  border-right: 1px solid #ddd; 
+  padding: 2rem 1rem; 
+  transform: translateX(-100%); 
+  opacity: 0; 
+}
+
+.sidebar h2 { font-size: 1.5rem; margin-bottom: 2rem; }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { 
+  padding: 0.7rem 1rem; 
+  margin-bottom: 0.5rem; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  transition: all 0.3s ease; 
+}
+.sidebar li.active, .sidebar li:hover { 
+  background-color: #e6f0ff; 
+  transform: scale(1.05); 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+}
+
+main { 
+  margin-left: 240px; 
+  padding: 2rem; 
+  opacity: 0; 
+  transform: translateY(20px); 
+  transition: all 0.6s ease; 
+}
+
+.tab-content { 
+  display: none; 
+  opacity: 0; 
+  transform: translateY(20px); 
+  transition: opacity 0.4s ease, transform 0.4s ease; 
+}
+.tab-content.active { display: block; opacity: 1; transform: translateY(0); }
+
+.quick-stats { 
+  display: flex; 
+  gap: 2rem; 
+  flex-wrap: wrap; 
+}
+.stat-box { 
+  background: #fff; 
+  padding: 1rem; 
+  border-radius: 8px; 
+  box-shadow: 0 3px 8px rgba(0,0,0,0.05); 
+  transition: transform 0.3s ease; 
+  flex: 1 1 150px; 
+}
+.stat-box:hover { transform: scale(1.05); }
+
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  background: #fff; 
+  border-radius: 12px; 
+  overflow: hidden; 
+  margin-top: 1rem; 
+}
+thead { background: #eef3f9; }
+th, td { padding: 1rem; text-align: left; }
+tbody tr { transition: background 0.3s, transform 0.3s; }
+tbody tr:hover { background: #f9f9f9; transform: scale(1.01); }
+
+.status.approved { color: green; font-weight: bold; }
+.status.pending { color: orange; font-weight: bold; }
+.status.rejected { color: red; font-weight: bold; }
+
+.tab-header button { 
+  margin-right: 1rem; 
+  padding: 0.5rem 1rem; 
+  border: none; 
+  background: linear-gradient(90deg, #60a5fa, #4f46e5); 
+  color: #fff; 
+  cursor: pointer; 
+  border-radius: 6px; 
+  transition: all 0.3s ease; 
+}
+.tab-header .active { background: #4338ca; color: #fff; }
+.tab-header button:hover { 
+  box-shadow: 0 0 10px rgba(79,70,229,0.5); 
+  transform: scale(1.05); 
+}
+
+.upload-box { 
+  background: linear-gradient(135deg, #e0f2fe, #f0fdf4); 
+  padding: 2rem; 
+  border-radius: 10px; 
+  text-align: center; 
+  margin-bottom: 2rem; 
+  transition: transform 0.3s ease; 
+}
+.upload-box:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+.btn { 
+  padding: 0.5rem 1rem; 
+  margin: 0.5rem; 
+  border: none; 
+  border-radius: 6px; 
+  background: linear-gradient(90deg, #f472b6, #ec4899); 
+  color: #fff; 
+  cursor: pointer; 
+  transition: all 0.3s ease; 
+  font-size: 0.95rem;
+}
+.btn:hover { background: #bbb; transform: scale(1.05); }
+.btn.primary { 
+  background: linear-gradient(90deg, #22c55e, #16a34a); 
+  color: white; 
+}
+.btn.primary:hover { 
+  background: #4338ca; 
+  box-shadow: 0 0 10px rgba(79,70,229,0.5); 
+}
+
+.mouse-follower { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 20px; 
+  height: 20px; 
+  background: rgba(0,123,255,0.5); 
+  border-radius: 50%; 
+  pointer-events: none; 
+  transform: translate(-50%, -50%); 
+  z-index: 9999; 
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar { 
+    position: relative; 
+    width: 100%; 
+    height: auto; 
+    border-right: none; 
+    padding: 1rem; 
+    transform: translateY(-100%); 
+  }
+  main { margin-left: 0; padding: 1rem; }
+  .quick-stats { flex-direction: column; gap: 1rem; }
+  table th, table td { font-size: 0.9rem; }
+}
+
+@media (max-width: 480px) {
+  h1, h2 { font-size: 1.2rem; }
+  .btn { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+}
+
+/* Sign-in page styles */
+.signin-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #6366f1, #60a5fa);
+  margin: 0;
+}
+
+.signin-container {
+  background: #fff;
+  color: #333;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  max-width: 350px;
+  width: 90%;
+}
+
+.signin-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signin-form label {
+  margin: 0.5rem 0 0.2rem;
+}
+
+.signin-form input {
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.signin-btn {
+  display: block;
+  padding: 0.6rem 1rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #6b305e, #3b1a39);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.signin-btn:hover {
+  background: linear-gradient(90deg, #194452, #144352);
+  transform: scale(1.05);
+}
+
+/* Digital Sign Modal */
+.sign-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.sign-modal-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.sign-modal-content p { margin: 0.5rem 0; }

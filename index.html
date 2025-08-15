@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>DocuCraft Dashboard</title>
+</head>
+<body>
+  <div class="mouse-follower" id="mouseFollower"></div>
+
+  <div class="sidebar">
+    <h2>DocuCraft</h2>
+    <nav>
+      <ul>
+        <li class="tab-button active" data-tab="dashboard">Dashboard</li>
+        <li class="tab-button" data-tab="approvals">Approvals</li>
+        <li class="tab-button" data-tab="history">Version History</li>
+        <li class="tab-button" data-tab="upload">Upload CSV</li>
+        <li><a href="sign-in.html" class="signin-btn">Sign In</a></li>
+        <li><a href="#" id="logoutBtn" class="signin-btn">Logout</a></li>
+        <li><button class="btn sign-btn" data-doc="Final Signed Copy" data-docid="999">DigitalSign</button></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard" class="tab-content active">
+      <h1>Dashboard</h1>
+      <div class="quick-stats">
+        <div class="stat-box">Pending Approvals: <strong>0</strong></div>
+        <div class="stat-box">Documents Today: <strong>0</strong></div>
+        <div class="stat-box">Active Users: <strong>0</strong></div>
+      </div>
+      <h2>Recent Activity</h2>
+      <table>
+        <thead>
+          <tr><th>Document</th><th>Status</th><th>By</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          <tr data-doc="Contract Agreement" data-docid="102">
+            <td>Contract Agreement</td>
+            <td class="status approved">Approved</td>
+            <td>Ethan Carter</td>
+            <td>2024-07-26</td>
+          </tr>
+          <tr data-doc="Invoice #20240726" data-docid="103">
+            <td>Invoice #20240726</td>
+            <td class="status pending">Pending</td>
+            <td>Olivia Bennett</td>
+            <td>2024-07-26</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Approvals -->
+    <section id="approvals" class="tab-content">
+      <h1>Approvals Dashboard</h1>
+      <div class="tab-header">
+        <button class="sub-tab active" data-subtab="pending">Pending</button>
+        <button class="sub-tab" data-subtab="approved">Approved</button>
+        <button class="sub-tab" data-subtab="rejected">Rejected</button>
+      </div>
+      <div id="pending" class="sub-tab-content active">
+        <table>
+          <thead>
+            <tr><th>Document</th><th>Created By</th><th>Status</th><th>Approver</th><th>Updated</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr data-doc="Project Proposal" data-docid="101">
+              <td>Project Proposal</td>
+              <td>Sophia Carter</td>
+              <td class="status pending">Pending</td>
+              <td>Liam Foster</td>
+              <td>2024-07-25</td>
+              <td>
+                <button class="btn approve-btn" data-docid="101">Approve</button>
+                <button class="btn reject-btn" data-docid="101">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="approved" class="sub-tab-content">
+        <table>
+          <tbody>
+            <tr data-doc="Contract Agreement" data-docid="102">
+              <td>Contract Agreement</td>
+              <td>
+                <button class="btn sign-btn" data-doc="Contract Agreement" data-docid="102">Sign</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="rejected" class="sub-tab-content">Rejected list here...</div>
+    </section>
+
+    <!-- Version History -->
+    <section id="history" class="tab-content">
+      <h1>Version History</h1>
+      <ul class="timeline">
+        <li data-docid="101"><strong>Created</strong> by Alex Harper - 10:00 AM</li>
+        <li data-docid="101"><strong>Edited</strong> by Jordan Carter - 10:30 AM</li>
+        <li data-docid="101"><strong>Approved</strong> by Taylor Bennett - 11:00 AM</li>
+        <li data-docid="101"><strong>Signed</strong> by Alex Harper - 12:00 PM</li>
+      </ul>
+    </section>
+
+    <!-- Upload CSV -->
+    <section id="upload" class="tab-content">
+      <h1>Upload CSV</h1>
+      <div class="upload-box">
+        <input type="file" id="csvFile" />
+        <p>Drag and drop or browse files to upload</p>
+      </div>
+      <h2>CSV Preview</h2>
+      <table>
+        <thead>
+          <tr><th>Col 1</th><th>Col 2</th><th>Col 3</th><th>Col 4</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1, Col 1</td><td>Col 2</td><td>Col 3</td><td>Col 4</td></tr>
+          <tr><td>Row 2, Col 1</td><td>Col 2</td><td>Col 3</td><td>Col 4</td></tr>
+        </tbody>
+      </table>
+      <h2>Map Columns</h2>
+      <div class="map-form">
+        <label>Col 1: <select><option>Select Placeholder</option></select></label>
+        <label>Col 2: <select><option>Select Placeholder</option></select></label>
+        <label>Col 3: <select><option>Select Placeholder</option></select></label>
+        <label>Col 4: <select><option>Select Placeholder</option></select></label>
+      </div>
+      <button class="btn">Preview Documents</button>
+      <button class="btn primary">Generate Documents</button>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Digital Signing Modal -->
+  <div class="sign-modal" id="signModal">
+    <div class="sign-modal-content">
+      <h3>Sign Document</h3>
+      <p id="docName">Document: -</p>
+      <p>Signer: <span id="signerName">Authorized User</span></p>
+      <p>Timestamp: <span id="signTime">-</span></p>
+      <p>IP Address: <span id="signIP">Fetching...</span></p>
+      <button id="confirmSign" class="btn primary">Confirm Signature</button>
+      <button id="closeSign" class="btn">Cancel</button>
+    </div>
+  </div>
+</body>
+</html>
